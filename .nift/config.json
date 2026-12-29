@@ -1,0 +1,9 @@
+{
+  "tasks": {
+    "ci:noop": "python3 scripts/ci_task.py noop",
+    "ci:fetch-tests": "python3 scripts/ci_task.py fetch-tests --diff_with_last_commit",
+    "ci:check-doc-toc": "python3 scripts/ci_task.py check-doc-toc",
+    "ci:test-selected": "python3 scripts/ci_task.py test-selected",
+    "ci:verify": "python3 scripts/ci_task.py verify"
+  }
+}

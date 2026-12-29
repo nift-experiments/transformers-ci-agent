@@ -1,0 +1,326 @@
+{
+  "project": "transformers-ci-agent",
+  "variant": "agent",
+  "pinned_commit": "4c65d3e7283797846c02152f6fcec1d8bc86823c",
+  "nift_version": "4.24.0",
+  "sequence_edits": 24,
+  "scenarios": {
+    "nift_task_overhead": {
+      "runs": [
+        0.0284,
+        0.0278,
+        0.0271,
+        0.0269,
+        0.0277,
+        0.0265,
+        0.0265,
+        0.0271,
+        0.0274,
+        0.0275,
+        0.0271,
+        0.027
+      ],
+      "median_ms": 27.1,
+      "p95_ms": 27.8,
+      "rcs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_rc0": true
+    },
+    "checker_cache": {
+      "cold": {
+        "task": "ci:check-doc-toc",
+        "rc": 0,
+        "wall_s": 0.4469,
+        "parsed": {
+          "ok": true,
+          "task": "ci:check-doc-toc",
+          "seconds": 0.418,
+          "data": {
+            "stdout_tail": "Documentation table of contents\n$ python utils/check_doc_toc.py\nOK (0.15s)\n\n\nAll 1 checks passed in 0.24s."
+          }
+        },
+        "stderr_tail": ""
+      },
+      "warm": {
+        "task": "ci:check-doc-toc",
+        "rc": 0,
+        "wall_s": 0.2545,
+        "parsed": {
+          "ok": true,
+          "task": "ci:check-doc-toc",
+          "seconds": 0.225,
+          "data": {
+            "stdout_tail": "Documentation table of contents (cached)\n\n\nAll 1 checks passed in 0.05s (0 ran, 1 cached)."
+          }
+        },
+        "stderr_tail": ""
+      },
+      "after_doc_edit": {
+        "task": "ci:check-doc-toc",
+        "rc": 0,
+        "wall_s": 0.448,
+        "parsed": {
+          "ok": true,
+          "task": "ci:check-doc-toc",
+          "seconds": 0.418,
+          "data": {
+            "stdout_tail": "Documentation table of contents\n$ python utils/check_doc_toc.py\nOK (0.14s)\n\n\nAll 1 checks passed in 0.24s."
+          }
+        },
+        "stderr_tail": ""
+      },
+      "after_revert": {
+        "task": "ci:check-doc-toc",
+        "rc": 0,
+        "wall_s": 0.4503,
+        "parsed": {
+          "ok": true,
+          "task": "ci:check-doc-toc",
+          "seconds": 0.421,
+          "data": {
+            "stdout_tail": "Documentation table of contents\n$ python utils/check_doc_toc.py\nOK (0.15s)\n\n\nAll 1 checks passed in 0.24s."
+          }
+        },
+        "stderr_tail": ""
+      },
+      "warm_faster": true,
+      "invalidation_reran": true
+    },
+    "dependency_selection": {
+      "doc_edit": {
+        "nift": {
+          "task": "ci:fetch-tests",
+          "rc": 0,
+          "wall_s": 30.2257,
+          "parsed": {
+            "ok": true,
+            "task": "ci:fetch-tests",
+            "seconds": 30.194,
+            "data": {
+              "test_count": 0,
+              "tests_hash": "e3b0c44298fc1c14",
+              "sample": [],
+              "stderr_tail": "[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.\n"
+            }
+          },
+          "stderr_tail": ""
+        },
+        "direct": {
+          "rc": 0,
+          "wall_s": 29.5447,
+          "test_count": 0,
+          "tests_hash": "e3b0c44298fc1c14"
+        },
+        "match": true
+      },
+      "model_code_edit": {
+        "nift": {
+          "task": "ci:fetch-tests",
+          "rc": 0,
+          "wall_s": 28.8634,
+          "parsed": {
+            "ok": true,
+            "task": "ci:fetch-tests",
+            "seconds": 28.831,
+            "data": {
+              "test_count": 1219,
+              "tests_hash": "887da18b6fae05a4",
+              "sample": [
+                "tests/cli/test_chat.py",
+                "tests/cli/test_download.py",
+                "tests/cli/test_serve.py",
+                "tests/cli/test_system.py",
+                "tests/conftest_tests/test_cache_fallback.py",
+                "tests/distributed/test_checkpointing.py",
+                "tests/expert_parallel/test_expert_parallel.py",
+                "tests/exporters/test_export.py"
+              ],
+              "stderr_tail": "[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.\n"
+            }
+          },
+          "stderr_tail": ""
+        },
+        "direct": {
+          "rc": 0,
+          "wall_s": 28.5861,
+          "test_count": 1219,
+          "tests_hash": "887da18b6fae05a4"
+        },
+        "match": true
+      }
+    },
+    "agent_edit_sequence": {
+      "edits": 24,
+      "ok": true,
+      "total_s": 10.743,
+      "median_ms": 447.15,
+      "doc_median_ms": 448.95,
+      "src_median_ms": 446.75,
+      "runs": [
+        {
+          "edit": 1,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4492
+        },
+        {
+          "edit": 2,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4456
+        },
+        {
+          "edit": 3,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.45
+        },
+        {
+          "edit": 4,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4469
+        },
+        {
+          "edit": 5,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4468
+        },
+        {
+          "edit": 6,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4469
+        },
+        {
+          "edit": 7,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4494
+        },
+        {
+          "edit": 8,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4459
+        },
+        {
+          "edit": 9,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4499
+        },
+        {
+          "edit": 10,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.447
+        },
+        {
+          "edit": 11,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4447
+        },
+        {
+          "edit": 12,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4463
+        },
+        {
+          "edit": 13,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4483
+        },
+        {
+          "edit": 14,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4478
+        },
+        {
+          "edit": 15,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4468
+        },
+        {
+          "edit": 16,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4466
+        },
+        {
+          "edit": 17,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4499
+        },
+        {
+          "edit": 18,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4473
+        },
+        {
+          "edit": 19,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4487
+        },
+        {
+          "edit": 20,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4458
+        },
+        {
+          "edit": 21,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4494
+        },
+        {
+          "edit": 22,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4492
+        },
+        {
+          "edit": 23,
+          "target": "doc",
+          "rc": 0,
+          "wall_s": 0.4484
+        },
+        {
+          "edit": 24,
+          "target": "src",
+          "rc": 0,
+          "wall_s": 0.4464
+        }
+      ]
+    }
+  },
+  "scenario_names": [
+    "agent_edit_sequence",
+    "checker_cache",
+    "dependency_selection",
+    "nift_task_overhead"
+  ],
+  "pass": true
+}
